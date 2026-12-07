@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.exe
+.env
+fx/
+settings.local.json
