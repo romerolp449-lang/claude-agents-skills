@@ -1,19 +1,19 @@
-# graphify — Registro de Instalación
-**Fecha:** 2026-06-25
-**Repo:** https://github.com/safishamsi/graphify (72,183 estrellas)
-**Tipo:** Skill para Claude Code (universal)
-**Instalado vía:** npx skills add safishamsi/graphify
+# graphify
 
-## Qué hace
-Convierte cualquier carpeta de código, esquemas SQL, scripts, docs, imágenes o videos
-en un grafo de conocimiento consultable. Detecta comunidades, crea "god nodes" y permite
-explorar relaciones entre archivos con comandos de query, path y explain.
+- **Versión:** 0.9.127 (paquete de PyPI: `graphifyy`, con dos "y")
+- **Fecha:** 2026-12-06 (reinstalado; antes 2026-06-25)
+- **Fuente:** https://github.com/Graphify-Labs/graphify (antes safishamsi/graphify), licencia Apache-2.0
+- **Programa:** `%USERPROFILE%\tools\graphify` (entorno propio de Python)
+- **Skill:** `~/.claude/skills/graphify`, con un cambio local: busca primero ese entorno
 
-## Cuándo usar
-- Entender la arquitectura de un proyecto desconocido
-- Consultar relaciones entre archivos/módulos
-- Preguntas sobre el codebase completo
-- Si existe la carpeta graphify-out/ en el proyecto, Claude la consulta automáticamente
+## Uso
+- `/graphify <carpeta>` en Claude Code: código, documentos, imágenes y video
+- `graphify update <carpeta>`: solo código, en la PC y sin IA
+- `graphify query "pregunta"`: consulta el mapa; `graphify-out/graph.html` lo muestra
 
-## Invocación
-/graphify
+## Restaurar
+```powershell
+python -m venv $env:USERPROFILE\tools\graphify
+& $env:USERPROFILE\tools\graphify\Scripts\python.exe -m pip install graphifyy==0.9.127
+```
+Después, copiar la carpeta de la skill a `~/.claude/skills/`.

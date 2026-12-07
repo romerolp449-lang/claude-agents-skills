@@ -63,6 +63,7 @@ Los textos completos están en `licencias/`, salvo task-observer, que incluye el
 | `replica-*` | [jakeschincariol/replica-skill](https://github.com/jakeschincariol/replica-skill) | MIT |
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) | MIT |
 | `claude-automation-recommender` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 |
+| `graphify` | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify), con un cambio local | Apache-2.0 |
 | `task-observer` | [Eoghan Henn y colaboradores](https://github.com/rebelytics/one-skill-to-rule-them-all) | CC BY 4.0 |
 
 Las skills `fx-*` son una herramienta educativa, no asesoría financiera.
