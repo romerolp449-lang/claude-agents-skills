@@ -15,6 +15,7 @@ Repositorio personal de configuración para Claude Code.
     ├── backup-install.md
     ├── fx-*/              ← Forex y oro en MetaTrader 5 (bot y dashboard)
     ├── trader-*/          ← Day trading de acciones
+    ├── bucle/             ← Junta errores, los arregla con prueba y guarda lecciones
     ├── replica-*/         ← Replicar apps
     ├── find-skills/
     ├── task-observer/
@@ -51,6 +52,7 @@ Copy-Item -Recurse .\.claude\ C:\ruta\a\proyecto\
 | task-observer | 3.14.0 | 2026-12-06 | Necesita bash (Git para Windows) |
 | headroom | 0.45.0 | 2026-12-06 | `pip install --only-binary headroom-ai "headroom-ai[proxy]==0.45.0"` en un venv; sin conectar |
 | omniroute | 3.8.55 | 2026-12-06 | `npm install -g --ignore-scripts --include=optional omniroute@3.8.55`; sin conectar |
+| bucle | 1.0, skill propia | 2026-12-07 | Aprende de los errores de cada proyecto: `/bucle`. Para que anote sola: `python bucle.py ganchos poner` |
 
 ## Autores y licencias
 
