@@ -3,7 +3,7 @@
   crear --nombre N --meta "..." [--proyecto RUTA] [--carpeta OTRA ...]   empieza (o cambia) la libreta de un proyecto
   inicio                         que recordar antes de trabajar (junta tambien lo que anotaron los ganchos)
   revision --nombre N --comando "..." [--carpeta RUTA]     agrega una revision automatica (pruebas, un script...)
-  registro --archivo RUTA --patron "regex"                 agrega un archivo de registro que hay que vigilar
+  registro --archivo RUTA --patron "regex" [--fuente usuario]   vigila un archivo: el registro de un bot, o las notas del usuario
   revisar                        corre las revisiones y lee los registros; anota lo que falle
   error --tipo T --que "..." [--donde ..] [--evidencia ..] [--costo 1-5] [--igual-a E2] [--fuente usuario|claude|..]
   resuelto E2 --como "..." --prueba "..."                  no acepta un arreglo sin prueba
@@ -340,7 +340,7 @@ def revisar(L):
             print("  sin archivo  %s" % r["archivo"])
             continue
         h = [z for z in txt.splitlines() if re.search(r["patron"], z)]
-        ids = [anota(L, r.get("tipo", "falla"), re.sub(r"^[\d\-/:. ]+(?:\w{2,3}\s+)?", "", z), os.path.basename(r["archivo"]), z, "registro")[0]["id"] for z in h[-200:]]
+        ids = [anota(L, r.get("tipo", "falla"), re.sub(r"^[\d\-/:. ]+(?:\w{2,3}\s+)?", "", z), os.path.basename(r["archivo"]), z, r.get("fuente", "registro"))[0]["id"] for z in h[-200:]]
         print("  %-6s %s: %d líneas nuevas, %d con problema %s" % ("OJO" if h else "BIEN", os.path.basename(r["archivo"]), len(txt.splitlines()), len(h), ", ".join(sorted(set(ids)))))
     guarda(CASA / "proyectos.json", L.P)
 
@@ -524,7 +524,7 @@ def main(argv=None):
     sub("crear", nombre={}, meta={}, medida={}, carpeta={"action": "append", "default": []})
     sub("inicio"), sub("revisar"), sub("proyectos")
     sub("revision", nombre=ob, comando=ob, carpeta={}, segundos={"type": int, "default": 300})
-    sub("registro", archivo=ob, patron=ob, tipo={"choices": list(TIPOS), "default": "falla"}, desde_ya={"action": "store_true"})
+    sub("registro", archivo=ob, patron=ob, tipo={"choices": list(TIPOS), "default": "falla"}, fuente={"default": "registro"}, desde_ya={"action": "store_true"})
     sub("error", tipo={"required": True, "choices": list(TIPOS)}, que=ob, donde={"default": ""}, evidencia={"default": ""}, costo={"type": int, "default": 0, "choices": range(6)}, igual_a={}, fuente={"default": "claude"})
     sub("resuelto", "id", como=ob, prueba=ob)
     sub("confirmar", "id")
@@ -579,7 +579,7 @@ def main(argv=None):
     elif o.cmd == "registro":
         re.compile(o.patron)
         f = str((Path(L.ruta) / o.archivo).resolve())
-        L.extra["registros"] = [r for r in L.extra["registros"] if r["archivo"] != f] + [{"archivo": f, "patron": o.patron, "tipo": o.tipo, "leido": os.path.getsize(f) if o.desde_ya and os.path.exists(f) else 0}]
+        L.extra["registros"] = [r for r in L.extra["registros"] if r["archivo"] != f] + [{"archivo": f, "patron": o.patron, "tipo": o.tipo, "fuente": o.fuente, "leido": os.path.getsize(f) if o.desde_ya and os.path.exists(f) else 0}]
         guarda(CASA / "proyectos.json", L.P)
         print("Registro vigilado: %s" % f)
     elif o.cmd == "revisar":

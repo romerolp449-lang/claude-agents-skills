@@ -160,6 +160,12 @@ class Revisar(Base):
         self.c("revisar")
         self.assertEqual([(e["id"], e["veces"]) for e in self.x()["errores"]], [("E1", 2)])
 
+    def test_las_notas_del_usuario_entran_como_correcciones(self):
+        (self.p / "notas.txt").write_text("\ufeffMIS CORRECCIONES. Aquí anotas.\n\n[2026-12-07 08:00]  GOLD en 3763\nla 14 está mal, ahí es compra\n", encoding="utf-8")
+        self.c("registro", "--archivo", "notas.txt", "--patron", r"^(?!\ufeff|\[|MIS CORRECCIONES)\s*\S", "--tipo", "entendimiento", "--fuente", "usuario")
+        self.c("revisar")
+        self.assertEqual([(e["que"], e["tipo"], e["fuente"]) for e in self.x()["errores"]], [("la 14 está mal, ahí es compra", "entendimiento", "usuario")])
+
     def test_carpeta_ajena_no_corre_comandos_ni_se_lee(self):
         otra = T / "descargada"
         (otra / ".bucle").mkdir(parents=True)

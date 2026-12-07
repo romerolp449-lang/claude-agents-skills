@@ -41,7 +41,7 @@ carpetas, agrégalas con `--carpeta`.
 |---|---|
 | Lo que dijo el usuario | Cada corrección es un error, casi siempre el más caro. `error --fuente usuario` |
 | Lo que se cae | `revisar` corre las revisiones del proyecto. Si no tiene, agrega una con `revision` |
-| Lo que deja escrito un programa o un bot | `registro --archivo --patron`, y luego `revisar` |
+| Lo que deja escrito un programa o un bot | `registro --archivo --patron`, y luego `revisar`. Si es un archivo de notas del usuario, `--fuente usuario` |
 | Lo que salió mal aunque corre | Compara el resultado con la meta. Si hay números, lee antes `references/medir.md` |
 | Lo que tú diste por hecho | Promesas sin prueba, partes que no leíste, atajos. Anótalos tú: `--tipo sin-comprobar` |
 
