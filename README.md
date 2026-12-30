@@ -54,6 +54,7 @@ Copy-Item -Recurse .\.claude\ C:\ruta\a\proyecto\
 | omniroute | 3.8.55 | 2026-12-06 | `npm install -g --ignore-scripts --include=optional omniroute@3.8.55`; sin conectar |
 | bucle | 1.0, skill propia | 2026-12-07 | Aprende de los errores de cada proyecto: `/bucle`. Para que anote sola: `python bucle.py ganchos poner` |
 | claude-code-templates | 1.35.2 | 2026-12-30 | `npm install -g claude-code-templates@1.35.2`. Catálogo de agentes, skills y comandos |
+| PowerShell | 7.7.1 | 2026-12-30 | `winget install --id Microsoft.PowerShell --exact`. Se abre con `pwsh` |
 
 ## Autores y licencias
 
