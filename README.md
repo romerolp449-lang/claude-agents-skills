@@ -53,6 +53,7 @@ Copy-Item -Recurse .\.claude\ C:\ruta\a\proyecto\
 | headroom | 0.45.0 | 2026-12-06 | `pip install --only-binary headroom-ai "headroom-ai[proxy]==0.45.0"` en un venv; sin conectar |
 | omniroute | 3.8.55 | 2026-12-06 | `npm install -g --ignore-scripts --include=optional omniroute@3.8.55`; sin conectar |
 | bucle | 1.0, skill propia | 2026-12-07 | Aprende de los errores de cada proyecto: `/bucle`. Para que anote sola: `python bucle.py ganchos poner` |
+| claude-code-templates | 1.35.2 | 2026-12-30 | `npm install -g claude-code-templates@1.35.2`. Catálogo de agentes, skills y comandos |
 
 ## Autores y licencias
 
@@ -67,5 +68,6 @@ Los textos completos están en `licencias/`, salvo task-observer, que incluye el
 | `claude-automation-recommender` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Apache-2.0 |
 | `graphify` | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify), con un cambio local | Apache-2.0 |
 | `task-observer` | [Eoghan Henn y colaboradores](https://github.com/rebelytics/one-skill-to-rule-them-all) | CC BY 4.0 |
+| `claude-code-templates` | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | MIT |
 
 Las skills `fx-*` son una herramienta educativa, no asesoría financiera.
